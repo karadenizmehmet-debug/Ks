@@ -71,11 +71,66 @@ textarea{min-height:70px;resize:vertical}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}
 .empty big{display:block;font-size:44px}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+/* ===== iPhone tarzı görünüm: titanyum kasa · Mehmet Karadeniz, 2026-2027 =====
+   Yalnız görünüm katmanı; yukarıdaki kuralları ezer, işlevlere dokunmaz. */
+:root{--bg:#dfe1e5;--card:#f7f7f9;--tx:#111214;--mut:#5d6067;--ac:#1b1c1f;--ac2:#e3e4e9;--bd:#d3d5da;--bad:#c9281f;--ok:#1f8a43;--warn:#9a6100}
+[data-theme=dark]{--bg:#0a0a0c;--card:#1b1c20;--tx:#f4f4f6;--mut:#9b9da5;--ac:#ececf0;--ac2:#2b2d33;--bd:#33353c;--bad:#ff5a50;--ok:#3ed266;--warn:#ffb340}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:linear-gradient(178deg,#f0f1f4 0,#cfd2d8 100%) fixed}
+[data-theme=dark] body{background:linear-gradient(178deg,#26282d 0,#08080a 62%) fixed}
+header{background:none;border:0;padding:calc(14px + env(safe-area-inset-top)) 16px 6px;gap:8px}
+header h1{font-size:17px;font-weight:650;letter-spacing:-.2px}
+.ib{width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.ib[hidden]{display:none}
+header .ib{background:var(--card);box-shadow:inset 0 0 0 .5px var(--bd),0 1px 3px rgba(0,0,0,.08)}
+#shareBtn{font-size:0!important;position:relative}#shareBtn::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 15V3M8 6.5 12 3l4 3.5%22/%3E%3Cpath d=%22M8 10H6a1.6 1.6 0 0 0-1.6 1.6v7.8A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.6-1.6v-7.8A1.6 1.6 0 0 0 18 10h-2%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 15V3M8 6.5 12 3l4 3.5%22/%3E%3Cpath d=%22M8 10H6a1.6 1.6 0 0 0-1.6 1.6v7.8A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.6-1.6v-7.8A1.6 1.6 0 0 0 18 10h-2%22/%3E%3C/svg%3E') center/contain no-repeat}
+#themeBtn{font-size:0!important;position:relative}#themeBtn::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z%22/%3E%3C/svg%3E') center/contain no-repeat}
+[data-theme=dark] #themeBtn{font-size:0!important;position:relative}[data-theme=dark] #themeBtn::before{content:"";position:absolute;inset:0;margin:auto;width:19px;height:19px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E') center/contain no-repeat}
+#lockBtn{font-size:0!important;position:relative}#lockBtn::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%2211%22 width=%2214%22 height=%2210%22 rx=%222.5%22/%3E%3Cpath d=%22M8 11V7.5a4 4 0 0 1 8 0V11%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%2211%22 width=%2214%22 height=%2210%22 rx=%222.5%22/%3E%3Cpath d=%22M8 11V7.5a4 4 0 0 1 8 0V11%22/%3E%3C/svg%3E') center/contain no-repeat}
+#setBtn{font-size:0!important;position:relative}#setBtn::before{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223.2%22/%3E%3Cpath d=%22M12 2.8v2.7M12 18.5v2.7M4 7.4l2.3 1.4M17.7 15.2l2.3 1.4M4 16.6l2.3-1.4M17.7 8.8 20 7.4%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%227%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223.2%22/%3E%3Cpath d=%22M12 2.8v2.7M12 18.5v2.7M4 7.4l2.3 1.4M17.7 15.2l2.3 1.4M4 16.6l2.3-1.4M17.7 8.8 20 7.4%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%227%22/%3E%3C/svg%3E') center/contain no-repeat}
+[data-eye],[data-show],[data-hs]{font-size:0!important;position:relative}[data-eye]::before,[data-show]::before,[data-hs]::before{content:"";position:absolute;inset:0;margin:auto;width:21px;height:21px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223%22/%3E%3C/svg%3E') center/contain no-repeat}
+[data-cp],[data-c],[data-hc]{font-size:0!important;position:relative}[data-cp]::before,[data-c]::before,[data-hc]::before{content:"";position:absolute;inset:0;margin:auto;width:19px;height:19px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228%22 y=%228%22 width=%2212%22 height=%2212%22 rx=%222.5%22/%3E%3Cpath d=%22M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228%22 y=%228%22 width=%2212%22 height=%2212%22 rx=%222.5%22/%3E%3Cpath d=%22M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8%22/%3E%3C/svg%3E') center/contain no-repeat}
+[data-eye],[data-show],[data-hs],[data-cp],[data-c],[data-hc]{color:var(--mut)}
+main{padding:10px 16px 110px}
+.card{border:0;border-radius:30px;padding:26px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 40px -18px rgba(20,22,28,.4)}
+[data-theme=dark] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 50px -20px #000}
+/* İmza: kasa kapağı. Kasa kilitliyken/kurulurken üstte duran çelik kadran */
+#f.card::before{content:"";display:block;width:104px;height:104px;margin:2px auto 18px;border-radius:50%;background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%2211%22 width=%2214%22 height=%2210%22 rx=%222.5%22/%3E%3Cpath d=%22M8 11V7.5a4 4 0 0 1 8 0V11%22/%3E%3C/svg%3E') center/34px no-repeat,radial-gradient(circle,#fafafb 0 38%,#c3c6cd 39% 41%,transparent 42%),repeating-conic-gradient(#6d7078 0 1.5deg,transparent 1.5deg 12deg),radial-gradient(circle,#d9dbe0 0 58%,#b9bcc4 59% 62%,#eceef1 63%);box-shadow:inset 0 2px 3px #fff,inset 0 -3px 6px rgba(0,0,0,.25),0 10px 22px -8px rgba(0,0,0,.45)}
+#f.card h2{font-size:28px;font-weight:750;letter-spacing:-.7px;text-align:center}
+#f.card h2+.muted{text-align:center;margin:8px 0 0}
+label{font-size:14px;font-weight:500}
+input[type=text],input[type=password],input[type=url],textarea,input[type=search],select{border:0;border-radius:14px;padding:13px 14px;background:var(--ac2);font-size:17px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
+.btn{border-radius:999px;font-weight:650;font-size:17px;padding:14px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+[data-theme=dark] .btn{color:#111}
+.btn.sec{box-shadow:none}[data-theme=dark] .btn.sec{color:#fff}
+.btn.bad,[data-theme=dark] .btn.bad{color:#fff;background:#c9281f}
+.warn{border-radius:18px;padding:12px 14px;line-height:1.45}
+.bar{height:5px}
+#q{background:var(--card);border-radius:14px}#pf,#cs{background:var(--card)}
+#lst:has(.item){background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,22,28,.4)}
+.item{border:0;border-radius:0;margin:0;background:none;padding:11px 8px 11px 14px;gap:12px;position:relative}
+.item+.item::before{content:"";position:absolute;left:68px;right:0;top:0;height:.5px;background:var(--bd)}
+.item:active{background:var(--ac2)}
+.item b{font-weight:600;font-size:17px}
+.item .av{width:42px;height:42px;border-radius:12px;color:#fff;background:linear-gradient(160deg,#6c6f78,#2b2d33);font-weight:700;font-size:18px}
+.fab{width:60px;height:60px;background:linear-gradient(170deg,#4a4d55,#17181b);color:#fff;font-weight:300;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 26px -6px rgba(0,0,0,.5)}
+[data-theme=dark] .fab{color:#111;background:linear-gradient(170deg,#fff,#b9bcc4)}
+.ov{background:rgba(0,0,0,.4)}
+.sheet{border-radius:32px 32px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--bd);margin:0 auto 14px}
+.sheet h2{font-size:24px;letter-spacing:-.5px;font-weight:750}
+.f .k{font-size:13px;font-weight:500}.f .v{font-size:17px}
+.gen{background:var(--ac2);border-radius:18px;padding:12px 14px}
+#toast{border-radius:999px;padding:12px 20px;background:#111214}
+[data-theme=dark] #toast{background:#f4f4f6;color:#111}
+.empty big{filter:grayscale(1)}
 </style>
 </head>
 <body>
 <header>
-  <h1>🔐 Şifre Kasası <small id="ver"></small></h1>
+  <h1>Şifre Kasası <small id="ver"></small></h1>
   <button class="ib" id="shareBtn" title="Uygulamayı paylaş" aria-label="Paylaş">📤</button>
   <button class="ib" id="themeBtn" title="Gece / gündüz" aria-label="Tema">🌙</button>
   <button class="ib" id="lockBtn" title="Kilitle" aria-label="Kilitle" hidden>🔒</button>
@@ -88,7 +143,7 @@ textarea{min-height:70px;resize:vertical}
 <script>
 (()=>{
 'use strict';
-const VER='1.9.1', KEY='sk_vault_v1', TH='sk_theme', ITER=600000;
+const VER='1.10', KEY='sk_vault_v1', TH='sk_theme', ITER=600000;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const te=new TextEncoder(), td=new TextDecoder();
