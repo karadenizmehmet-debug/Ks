@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Mehmet Karadeniz, 2026-2027">
 <meta name="copyright" content="Mehmet Karadeniz, 2026-2027">
@@ -137,13 +137,13 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
   <button class="ib" id="setBtn" title="Ayarlar" aria-label="Ayarlar" hidden>⚙️</button>
 </header>
 <main id="app"></main>
-<footer>© Mehmet Karadeniz, 2026-2027 · Veriler yalnızca bu cihazda, şifreli saklanır.</footer>
+<footer>© Mehmet Karadeniz, 2026-2027 · Veriler şifreli saklanır.</footer>
 <div id="toast"></div>
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <script>
 (()=>{
 'use strict';
-const VER='1.11.0', KEY='sk_vault_v1', TH='sk_theme', ITER=600000;
+const VER='1.12.0', KEY='sk_vault_v1', TH='sk_theme', ITER=600000;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const te=new TextEncoder(), td=new TextDecoder();
@@ -186,6 +186,79 @@ const getBlob=()=>{try{const b=JSON.parse(localStorage.getItem(KEY));return vali
 async function persist(){
   const blob=await seal(S.entries);
   localStorage.setItem(KEY,JSON.stringify(blob));
+  backupDrive();
+}
+
+/* ---------- Google Drive yedeği ---------- */
+// Yalnız şifreli kasa gönderilir. drive.file: uygulama sadece kendi oluşturduğu dosyayı görür.
+const GCID='970194629052-9prs9so6hnv9hedaa2t0h8lgv65fs73j.apps.googleusercontent.com';
+const DKEY='sk_drive', DNAME='sifre-kasasi-yedek.json';
+const DAPI='https://www.googleapis.com/drive/v3/files', DUP='https://www.googleapis.com/upload/drive/v3/files';
+let tok='', tokEnd=0, gisP=null, upChain=Promise.resolve();
+const dget=()=>{try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch{return {}}};
+const dset=o=>{try{localStorage.setItem(DKEY,JSON.stringify({...dget(),...o}))}catch{}};
+function loadGis(){
+  if(window.google?.accounts?.oauth2)return Promise.resolve();
+  return gisP||(gisP=new Promise((res,rej)=>{
+    const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';
+    sc.onload=res;sc.onerror=()=>{gisP=null;sc.remove();rej(new Error('gis'))};
+    document.head.appendChild(sc);
+  }));
+}
+async function getToken(){
+  if(tok&&Date.now()<tokEnd)return tok;
+  await loadGis();
+  return new Promise((res,rej)=>{
+    google.accounts.oauth2.initTokenClient({client_id:GCID,scope:'https://www.googleapis.com/auth/drive.file',
+      callback:r=>{if(!r.access_token)return rej(new Error('token'));tok=r.access_token;tokEnd=Date.now()+(r.expires_in-60)*1000;res(tok)},
+      error_callback:()=>rej(new Error('token'))}).requestAccessToken({prompt:''});
+  });
+}
+async function dfetch(url,opt={}){
+  const r=await fetch(url,{...opt,headers:{...opt.headers,Authorization:'Bearer '+await getToken()}});
+  if(r.status===401)tok='';
+  if(!r.ok)throw Object.assign(new Error('drive'),{status:r.status});
+  return r;
+}
+async function findRemote(){
+  const q=encodeURIComponent(`name='${DNAME}' and trashed=false`);
+  return (await (await dfetch(`${DAPI}?q=${q}&orderBy=modifiedTime%20desc&fields=files(id)`)).json()).files[0]?.id||'';
+}
+async function upload(){
+  const blob=getBlob();if(!blob)return;
+  let id=dget().id||await findRemote();
+  const create=async()=>(await (await dfetch(DAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:DNAME,mimeType:'application/json'})})).json()).id;
+  const put=()=>dfetch(`${DUP}/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(blob)});
+  if(!id)id=await create();
+  try{await put()}catch(e){if(e.status!==404)throw e;id=await create();await put()}
+  dset({id,at:Date.now(),dirty:false});
+}
+function backupDrive(){
+  if(!dget().on)return upChain;
+  dset({dirty:true});
+  return upChain=upChain.then(upload).then(()=>toast('Drive\'a yedeklendi'),()=>toast('⚠️ Drive\'a yedeklenmedi'));
+}
+async function connectDrive(){
+  try{
+    const id=await findRemote();
+    if(id){
+      const m=modal(`<h2>Drive'da yedek var</h2><p>Drive'daki yedeği bu cihaza mı yükleyelim, yoksa bu cihazdaki kasayı üzerine mi yazalım?</p>
+        <button class="btn full" data-r>Drive'dan geri yükle</button><button class="btn bad full" data-w>Üzerine yaz</button><button class="btn sec full" data-x>Vazgeç</button>`);
+      m.querySelector('[data-x]').onclick=()=>m.close();
+      m.querySelector('[data-r]').onclick=()=>{m.close();restoreDrive()};
+      m.querySelector('[data-w]').onclick=()=>{m.close();dset({on:true,id});backupDrive()};
+      return;
+    }
+    dset({on:true,id:''});await backupDrive();
+  }catch{toast('Drive\'a bağlanılamadı')}
+}
+async function restoreDrive(){
+  try{
+    const id=await findRemote();if(!id)return toast('Drive\'da yedek bulunamadı');
+    const blob=await (await dfetch(`${DAPI}/${id}?alt=media`)).json();
+    if(!validBlob(blob))return toast('Drive\'daki yedek geçersiz');
+    restoreBlob(blob,id);
+  }catch{toast('Drive\'dan alınamadı')}
 }
 
 /* ---------- yardımcılar ---------- */
@@ -286,10 +359,11 @@ function setupView(){
     <div class="err" id="er"></div>
     <button class="btn full" id="go">Kasayı oluştur</button>
     <button type="button" class="link" id="rest" style="width:100%;margin-top:8px">Yedekten geri yükle</button>
+    <button type="button" class="link" id="drest" style="width:100%">Google Drive'dan geri yükle</button>
   </form>`;
   const p1=$('#p1');
   p1.addEventListener('input',()=>{const s=strength(p1.value);$('#sb').style.width=p1.value?s[2]+'%':'0';$('#sb').style.background=s[1];$('#sl').textContent=p1.value?s[0]:''});
-  $('#rest').onclick=()=>$('#imp').click();
+  $('#rest').onclick=()=>$('#imp').click();$('#drest').onclick=restoreDrive;
   $('#f').onsubmit=async e=>{
     e.preventDefault();const er=$('#er');
     if(p1.value.length<8)return er.textContent='En az 8 karakter olmalı.';
@@ -314,11 +388,12 @@ function lockView(){
     <div class="err" id="er"></div>
     <button class="btn full" id="go">Aç</button>
     <button type="button" class="link" id="rest" style="width:100%;margin-top:8px">Yedekten geri yükle</button>
+    <button type="button" class="link" id="drest" style="width:100%">Google Drive'dan geri yükle</button>
   </form>`;
   const kbSet=()=>{let n;try{n=localStorage.getItem('sk_kb')!=='abc'}catch{n=true}$('#p1').inputMode=n?'numeric':'text';$('#kb').textContent=n?'🔤 Harfli klavye':'🔢 Sayı klavyesi';$('#p1').focus()};
   $('#kb').onclick=()=>{let n;try{n=localStorage.getItem('sk_kb')!=='abc';localStorage.setItem('sk_kb',n?'abc':'num')}catch{}kbSet()};
   kbSet();
-  $('#rest').onclick=()=>$('#imp').click();
+  $('#rest').onclick=()=>$('#imp').click();$('#drest').onclick=restoreDrive;
   $('#f').onsubmit=async e=>{
     e.preventDefault();const b=$('#go'),er=$('#er'),blob=getBlob();
     if(!blob)return render();
@@ -328,6 +403,7 @@ function lockView(){
       const key=await derive($('#p1').value,salt,blob.iter);
       const entries=await openBlob(blob,key);
       S.key=key;S.salt=salt;S.iter=blob.iter;S.entries=entries;fails=0;render();
+      if(dget().on){loadGis().catch(()=>{});if(dget().dirty)backupDrive()}
     }catch{
       fails++;await sleep(Math.min(fails,5)*800);
       er.textContent='Ana şifre yanlış.';b.disabled=false;b.textContent='Aç';$('#p1').select();
@@ -450,6 +526,10 @@ function settings(){
     <p class="muted">${realList().length} kayıt · Sürüm ${VER}</p>
     <button class="btn sec full" data-a="bk">💾 Şifreli yedek indir</button>
     <button class="btn sec full" data-a="rs">📥 Yedekten geri yükle</button>
+    ${dget().on?`<p class="muted">Drive yedeği açık · Son: ${dget().at?new Date(dget().at).toLocaleString('tr-TR'):'yok'}${dget().dirty?' · ⚠️ güncel değil':''}</p>
+    <button class="btn sec full" data-a="dn">☁️ Şimdi Drive'a yedekle</button>
+    <button class="btn sec full" data-a="dr">☁️ Drive'dan geri yükle</button>
+    <button class="btn sec full" data-a="dx">Drive yedeğini kapat</button>`:'<button class="btn sec full" data-a="dc">☁️ Google Drive\'a bağlan</button>'}
     <button class="btn sec full" data-a="tc">🪪 TC kimlik kayıtları</button>
     <button class="btn sec full" data-a="mp">🔑 Ana şifreyi değiştir</button>
     <button class="btn sec full" data-a="x">Kapat</button>`);
@@ -460,6 +540,10 @@ function settings(){
     if(a==='rs'){m.close();$('#imp').click()}
     if(a==='mp'){m.close();changeMaster()}
     if(a==='tc'){m.close();tcSettings()}
+    if(a==='dc'){m.close();connectDrive()}
+    if(a==='dn'){m.close();backupDrive()}
+    if(a==='dr'){m.close();restoreDrive()}
+    if(a==='dx'){m.close();dset({on:false});tok='';toast('Drive yedeği kapatıldı. Drive\'daki dosya duruyor.')}
   };
 }
 function tcSettings(){
@@ -518,6 +602,9 @@ $('#imp').addEventListener('change',async ev=>{
   let blob;
   try{blob=JSON.parse(await f.text())}catch{return toast('Dosya okunamadı')}
   if(!validBlob(blob))return toast('Geçerli bir yedek dosyası değil');
+  restoreBlob(blob);
+});
+function restoreBlob(blob,driveId){
   const m=modal(`<form id="rf"><h2>Yedekten geri yükle</h2><p class="muted">Yedeği alırken kullandığın ana şifreyi gir. Mevcut kasanın yerine geçer.</p>${pwInput('p')}<div class="err" id="er"></div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn sec grow" id="cx">Vazgeç</button><button class="btn grow" id="go">Geri yükle</button></div></form>`);
   m.querySelector('#cx').onclick=()=>m.close();
@@ -527,10 +614,10 @@ $('#imp').addEventListener('change',async ev=>{
       const salt=fromB64(blob.salt),key=await derive(m.querySelector('#p').value,salt,blob.iter),entries=await openBlob(blob,key);
       if(getBlob()&&!(await ask('Mevcut kasa silinip yedek yüklenecek. Devam?','Geri yükle')))return m.close();
       localStorage.setItem(KEY,JSON.stringify(blob));
-      S.key=key;S.salt=salt;S.iter=blob.iter;S.entries=entries;m.close();render();toast(entries.filter(i=>!i.tc).length+' kayıt yüklendi');
+      S.key=key;S.salt=salt;S.iter=blob.iter;S.entries=entries;m.close();if(driveId)dset({on:true,id:driveId,at:Date.now(),dirty:false});render();if(!driveId)backupDrive();toast(entries.filter(i=>!i.tc).length+' kayıt yüklendi');
     }catch{er.textContent='Şifre yanlış ya da dosya bozuk.';b.disabled=false}
   };
-});
+}
 
 /* ---------- başlangıç ---------- */
 $('#ver').textContent='v'+VER;
