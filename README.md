@@ -3,7 +3,7 @@
 Telefonda çalışan, tek ana şifreyle şifrelenmiş yerel şifre kasası (PWA).
 
 - **Adres:** https://karadenizmehmet-debug.github.io/Ks/
-- **Şifreleme:** ana şifreden PBKDF2-SHA256 (600.000 tur) ile anahtar türetilir, kayıtlar AES-GCM-256 ile şifrelenip yalnız bu cihazın tarayıcısında saklanır. Hiçbir veri sunucuya gitmez.
+- **Şifreleme:** ana şifreden PBKDF2-SHA256 (600.000 tur) ile anahtar türetilir, kayıtlar AES-GCM-256 ile şifrelenip bu cihazın tarayıcısında saklanır. Google Drive yedeği açılırsa yalnız şifreli kasa kendi Drive'ına gönderilir (`drive.file` izni).
 - **Kilit:** 3 dakika hareketsizlikte ya da 5 dakikadan uzun arka planda kalınca kasa kilitlenir.
 - **Yedek:** kasayı düzenli dışa aktar. Tarayıcı verisi silinirse ya da telefon değişirse yedek olmadan kayıtlar geri gelmez.
 - **Ana şifre kurtarılamaz:** unutulursa kasadaki kayıtlar açılamaz.
