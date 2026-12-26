@@ -7,29 +7,33 @@
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Mehmet Karadeniz, 2026-2027">
 <meta name="copyright" content="Mehmet Karadeniz, 2026-2027">
-<meta name="theme-color" content="#f2f2f4">
+<meta name="theme-color" content="#2438e0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Şifre Kasası</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#f2f2f4;--card:#fff;--tx:#111114;--mut:#66666f;--ac:#111114;--on:#fff;--ac2:#e9e9ed;--bd:#e1e1e6;--bad:#d92d20;--ok:#12834f;--warn:#a15c00}
-[data-theme=dark]{--bg:#0c0c0e;--card:#18181c;--tx:#f5f5f7;--mut:#9a9aa3;--ac:#f5f5f7;--on:#111114;--ac2:#232329;--bd:#2c2c33;--bad:#ff6257;--ok:#35d08a;--warn:#ffb340}
+:root{--br:#2438e0;--br2:#1a29b4;--sun:#ffc52e;--ink:#10153f;--bg:#eceffe;--card:#fff;--tx:#10153f;--mut:#59608c;--ac:#2438e0;--on:#fff;--ac2:#e6e9fd;--bd:#d3d8f7;--bad:#d92d20;--ok:#12834f;--warn:#a15c00}
+[data-theme=dark]{--br:#1f2db5;--br2:#161f85;--bg:#0b0f2e;--card:#171d4b;--tx:#f3f4ff;--mut:#a5acdd;--ac:#8d9bff;--on:#0b0f2e;--ac2:#232a63;--bd:#2e3778;--bad:#ff6257;--ok:#35d08a;--warn:#ffb340}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px 20px;background:var(--bg)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 10px 8px 20px;background:var(--br);color:#fff}
 header h1{flex:1;margin:0;font-size:16px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-header h1 small{font-size:12px;font-weight:500;color:var(--mut)}
+header h1 small{font-size:12px;font-weight:500;color:#d5daff}header .ib{color:#fff}header .ib:active{background:#ffffff2e}
 .ib{width:40px;height:40px;flex:none;padding:0;border:0;border-radius:50%;background:transparent;color:var(--tx);display:inline-grid;place-items:center;cursor:pointer;font-size:20px}
 .ib:active{background:var(--ac2)}
-main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:4px 20px 24px}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:0 20px 24px}
+.hero{background:var(--br);color:#fff;padding:6px 0 18px;margin-bottom:16px;box-shadow:0 0 0 100vmax var(--br);clip-path:inset(0 -100vmax)}
+.hero #q{margin:0}.hero #pf{margin:10px 0 0}.hero .title{margin-bottom:12px}
+body:has(#f.card){background:var(--br)}
+body:has(#f.card) :is(header,main,footer){--tx:#fff;color:#fff;--mut:#d5daff;--ac:var(--sun);--on:var(--ink);--card:#ffffff24;--ac2:#ffffff24;--bd:#ffffff3d;--bad:#ffe08a}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 10px calc(14px + env(safe-area-inset-bottom))}
 body:has(.fab) footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .title{font-size:34px;letter-spacing:-1px;margin:4px 0 14px;line-height:1.15}
-#f.card::before{content:"";display:block;width:220px;height:220px;margin:18px auto 24px;border-radius:44px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20240%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27a%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%233d3f47%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23141519%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23f6f7f9%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a4a8b2%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27240%27%20height%3D%27240%27%20rx%3D%2746%27%20fill%3D%27url%28%23a%29%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27120%27%20r%3D%2760%27%20fill%3D%27%23d9dbe1%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%280%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%288%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2816%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2824%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2832%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2840%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2848%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2856%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2864%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2872%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2880%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2888%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2896%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28104%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28112%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28120%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28128%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28136%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28144%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28152%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28160%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28168%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28176%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28184%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28192%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28200%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28208%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28216%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28224%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28232%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28240%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28248%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28256%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28264%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28272%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28280%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28288%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28296%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28304%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28312%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28320%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28328%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28336%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28344%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%23a7abb5%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28352%20120%20120%29%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27120%27%20r%3D%2742%27%20fill%3D%27url%28%23b%29%27/%3E%3Crect%20x%3D%27117%27%20y%3D%2784%27%20width%3D%276%27%20height%3D%2720%27%20rx%3D%273%27%20fill%3D%27%23141519%27/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:0 30px 50px -22px #000a}
+#f.card::before{content:"";display:block;width:170px;height:170px;margin:14px auto 22px;border-radius:34px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20240%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27a%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%236f80ff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%233a4df5%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%23ffe07a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23f7a600%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27240%27%20height%3D%27240%27%20rx%3D%2746%27%20fill%3D%27url%28%23a%29%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27120%27%20r%3D%2760%27%20fill%3D%27%23ffffff%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%280%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%288%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2816%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2824%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2832%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2840%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2848%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2856%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2864%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2872%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2880%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2888%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%2896%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28104%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28112%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28120%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28128%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28136%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28144%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28152%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28160%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28168%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28176%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28184%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28192%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28200%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28208%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28216%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28224%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28232%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28240%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28248%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28256%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28264%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28272%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28280%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28288%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28296%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28304%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28312%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28320%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28328%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28336%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28344%20120%20120%29%27/%3E%3Cpath%20d%3D%27M120%2062v18%27%20stroke%3D%27%232438e0%27%20stroke-width%3D%273%27%20transform%3D%27rotate%28352%20120%20120%29%27/%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27120%27%20r%3D%2742%27%20fill%3D%27url%28%23b%29%27/%3E%3Crect%20x%3D%27117%27%20y%3D%2784%27%20width%3D%276%27%20height%3D%2720%27%20rx%3D%273%27%20fill%3D%27%2310153f%27/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:0 30px 50px -22px #000a}
 #f.card h2{font-size:28px;letter-spacing:-.6px;text-align:center}
 #f.card h2+.muted{text-align:center;margin:6px 0 4px}
 label{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}
@@ -52,27 +56,29 @@ textarea{min-height:76px;resize:vertical}
 #pf{background:var(--card);margin-bottom:10px}
 #cs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:0 20px}#cs::-webkit-scrollbar{display:none}
 .chip{flex:none;border:0;background:var(--card);color:var(--tx);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-.chip.on{background:var(--ac);color:var(--on)}
-[data-cat]{--c:#4b5563}
-[data-cat="Banka"]{--c:#b3161f}[data-cat="Okul"]{--c:#a04a08}[data-cat="E-posta"]{--c:#1d4ed8}[data-cat="Sosyal medya"]{--c:#a8246f}[data-cat="Alışveriş"]{--c:#6237c8}[data-cat="Resmi (e-Devlet)"]{--c:#0b6b74}[data-cat="GitHub"]{--c:#24292f}
-.item{position:relative;height:150px;margin-bottom:-26px;padding:16px 14px 0 20px;border-radius:20px;color:#fff;cursor:pointer;background:linear-gradient(135deg,color-mix(in srgb,var(--c),#fff 10%),var(--c) 60%,color-mix(in srgb,var(--c),#000 18%));box-shadow:0 -6px 18px #0003,inset 0 1px 0 #ffffff33;transition:transform .15s}
+.chip[data-cat]{background:color-mix(in srgb,var(--c) 16%,var(--card));color:color-mix(in srgb,var(--c),var(--tx) 35%);font-weight:600}
+.chip.on,.chip.on[data-cat]{background:var(--c,var(--br));color:#fff}
+[data-cat]{--c:#5b50d6;--d:#3d2fa8}
+[data-cat="Banka"]{--c:#dc1f35;--d:#a00f45}[data-cat="Okul"]{--c:#c65300;--d:#a32c10}[data-cat="E-posta"]{--c:#0a76cf;--d:#0a4fb0}[data-cat="Sosyal medya"]{--c:#d4207c;--d:#9a1a95}[data-cat="Alışveriş"]{--c:#7c3aed;--d:#5320bd}[data-cat="Resmi (e-Devlet)"]{--c:#00837a;--d:#045a70}[data-cat="GitHub"]{--c:#17803a;--d:#0b5b45}
+[data-h2="1"]{--c:#0e7490;--d:#114f86}[data-h2="2"]{--c:#b0338f;--d:#702a9c}[data-h2="3"]{--c:#a85a00;--d:#8c3310}[data-h2="4"]{--c:#4a7a12;--d:#1f5c3a}[data-h2="5"]{--c:#c2334d;--d:#8a2468}
+.item{position:relative;height:150px;margin-bottom:-26px;padding:16px 14px 0 20px;border-radius:20px;color:#fff;cursor:pointer;background:linear-gradient(125deg,var(--c) 30%,var(--d));box-shadow:0 -6px 18px #0003,inset 0 1px 0 #ffffff33;transition:transform .15s}
 .item:last-child{margin-bottom:0}.item:active{transform:translateY(-6px)}
-.item .top{display:flex;align-items:center;gap:8px}.item .top b{flex:1;font-size:19px}
+.item .top{display:flex;align-items:center;gap:12px}.item .av{width:40px;height:40px;border-radius:12px;font-size:18px;background:#ffffff33}.item .top b{flex:1;font-size:19px}
 .item b,.item .u{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.item .u{font-size:14px;opacity:.85;margin-top:-4px;padding-right:44px}
-.item .dots{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;padding-right:6px;font-size:13px}.item .dots em{font-style:normal;letter-spacing:4px;font-size:16px}
+.item .u{font-size:14px;opacity:.92;margin-top:2px;padding-right:44px}
+.item .dots{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-right:6px;font-size:13px}.item .dots em{font-style:normal;letter-spacing:4px;font-size:16px}
 .item .ib{color:#fff!important}.item .ib:active{background:#ffffff33}
 .av{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px;background:var(--c)}
-.fab{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(11px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;border-radius:18px;background:var(--ac);color:var(--on);font-size:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fab{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(11px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;border-radius:18px;background:var(--sun);color:var(--ink);font-size:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .fab::before{content:"";width:26px;height:26px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%205v14M5%2012h14%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat}
 nav{position:fixed;z-index:6;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--bd);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;color:var(--mut);font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:62px;cursor:pointer}
-nav button.on{color:var(--tx)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ac);font-weight:700}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body:has(#f.card) nav{display:none}
 .ov{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:560px;max-height:92dvh;overflow:auto;background:var(--card);color:var(--tx);border-radius:28px 28px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
 .sheet h2{margin:0 0 10px;font-size:24px;letter-spacing:-.5px}
-.head{display:flex;align-items:center;gap:14px;margin:-4px -4px 14px;padding:20px;border-radius:20px;color:#fff;background:var(--c)}.head h2{margin:0;word-break:break-word}.head .av{background:#ffffff26}
+.head{display:flex;align-items:center;gap:14px;margin:-4px -4px 14px;padding:20px;border-radius:20px;color:#fff;background:linear-gradient(125deg,var(--c) 30%,var(--d))}.head h2{margin:0;word-break:break-word}.head .av{background:#ffffff26}
 .f{display:flex;align-items:center;gap:6px;padding:10px 6px 10px 16px;margin-bottom:8px;background:var(--ac2);border-radius:14px}
 .f .v{flex:1;min-width:0;word-break:break-all;font-size:17px}.f .k{font-size:12px;color:var(--mut)}
 .pw{font-family:ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;letter-spacing:.5px}
@@ -81,7 +87,8 @@ body:has(#f.card) nav{display:none}
 .gen label.c{display:inline-flex;align-items:center;gap:6px;margin:8px 12px 0 0;color:var(--tx)}
 #gp{font-size:22px;word-break:break-all;background:var(--ac2);border-radius:14px;padding:18px 16px;min-height:96px}
 .sheet [data-a]{display:flex;align-items:center;gap:14px;text-align:left;margin-top:8px}
-.sheet [data-a]::before{content:"";width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:center/contain no-repeat}
+.sheet [data-a]::before{content:"";width:22px;height:22px;flex:none;background:var(--i,currentColor);-webkit-mask:center/contain no-repeat}
+[data-a=bk],[data-a=dn]{--i:#17a34a}[data-a=rs],[data-a=dr]{--i:#e8730c}[data-a=dc]{--i:#0a84e0}[data-a=dx],[data-a=px]{--i:#e5324a}[data-a=tc]{--i:#0c9a90}[data-a=mp]{--i:#a855f7}[data-a=pt]{--i:#e0288a}
 #toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ac);color:var(--on);padding:11px 18px;border-radius:999px;font-size:14px;width:max-content;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 .empty{text-align:center;color:var(--mut);padding:40px 10px;border:2px dashed var(--bd);border-radius:20px}
@@ -95,6 +102,12 @@ body:has(#f.card) nav{display:none}
 .sheet [data-a="tc"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2711%27%20r%3D%272%27/%3E%3Cpath%20d%3D%27M6%2016c.5-2%205.500-2%206%200M15%2010h3M15%2014h3%27/%3E%3C/svg%3E")}
 .sheet [data-a="mp"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2715%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M11%2012l8-8m-3%203l3%203%27/%3E%3C/svg%3E")}
 .sheet [data-a="x"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%206l12%2012M18%206L6%2018%27/%3E%3C/svg%3E")}
+.sheet :is([data-a="pt"],[data-a="px"])::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.200%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205h14L5%2019h14%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%275%27%20r%3D%272%27/%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2719%27%20r%3D%272%27/%3E%3C/svg%3E")}
+.pat{display:block;width:100%;max-width:300px;margin:6px auto 0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.pat circle{fill:var(--tx)}.pat .on{fill:var(--sun)}.pat .hit{fill:transparent}.pat polyline{fill:none;stroke:var(--sun);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.sheet .pat .on{fill:var(--ac)}.sheet .pat polyline{stroke:var(--ac)}
+.pat.no polyline{stroke:#ff6b6b}.pat.no .on{fill:#ff6b6b}.pat.busy{opacity:.5;pointer-events:none}
+#f.pt::before{width:84px;height:84px;border-radius:20px;margin:8px auto 16px}#f.pt .err{text-align:center}
 #shareBtn{font-size:0!important;position:relative}#shareBtn::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 15V3M8 6.5 12 3l4 3.5%22/%3E%3Cpath d=%22M8 10H6a1.6 1.6 0 0 0-1.6 1.6v7.8A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.6-1.6v-7.8A1.6 1.6 0 0 0 18 10h-2%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 15V3M8 6.5 12 3l4 3.5%22/%3E%3Cpath d=%22M8 10H6a1.6 1.6 0 0 0-1.6 1.6v7.8A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.6-1.6v-7.8A1.6 1.6 0 0 0 18 10h-2%22/%3E%3C/svg%3E') center/contain no-repeat}
 #themeBtn{font-size:0!important;position:relative}#themeBtn::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z%22/%3E%3C/svg%3E') center/contain no-repeat}
 [data-theme=dark] #themeBtn{font-size:0!important;position:relative}[data-theme=dark] #themeBtn::before{content:"";position:absolute;inset:0;margin:auto;width:19px;height:19px;background:currentColor;-webkit-mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E') center/contain no-repeat;mask:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4%22/%3E%3C/svg%3E') center/contain no-repeat}
@@ -123,7 +136,7 @@ body:has(#f.card) nav{display:none}
 <script>
 (()=>{
 'use strict';
-const VER='2.0.0', KEY='sk_vault_v1', TH='sk_theme', ITER=600000;
+const VER='2.1.0', KEY='sk_vault_v1', TH='sk_theme', ITER=600000;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const te=new TextEncoder(), td=new TextDecoder();
@@ -132,6 +145,8 @@ const toB64=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=0x8
 const fromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const CATS=['Banka','Okul','E-posta','Sosyal medya','Alışveriş','Resmi (e-Devlet)','GitHub','Diğer'];
 const catOf=e=>CATS.includes(e.cat)?e.cat:'Diğer';
+// "Diğer" kartları gri kalmasın: başlığa göre sabit bir renk alır.
+const tint=e=>{const c=catOf(e);return `data-cat="${esc(c)}"`+(c==='Diğer'?` data-h2="${[...e.title].reduce((a,x)=>(a*31+x.codePointAt(0))%9973,7)%6}"`:'')};
 let catF='',perF='';
 const tcList=()=>S.entries.filter(e=>e.tc);
 const realList=()=>S.entries.filter(e=>!e.tc);
@@ -146,10 +161,12 @@ const S={key:null,salt:null,iter:ITER,entries:[]};
 let fails=0, cbT=0, idleT=0, hiddenAt=0, toastT=0;
 
 /* ---------- kripto ---------- */
-async function derive(pw,salt,iter){
-  const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function deriveRaw(pw,salt,iter){
+  const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveBits']);
+  return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},k,256);
 }
+const derive=async(pw,salt,iter)=>aes(await deriveRaw(pw,salt,iter));
 async function seal(entries){
   const iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},S.key,te.encode(JSON.stringify(entries)));
@@ -167,6 +184,114 @@ async function persist(){
   const blob=await seal(S.entries);
   localStorage.setItem(KEY,JSON.stringify(blob));
   backupDrive();
+}
+
+/* ---------- desen kilidi ---------- */
+// Kasa anahtarı, desen + bu cihazdan dışarı aktarılamayan bir HMAC anahtarıyla sarılıp IndexedDB'de durur.
+// Yedeğe ve Drive'a gitmez. PMAX yanlış denemede silinir; ana şifre her zaman geçerlidir.
+const PMAX=5, PMIN=5, PASK='sk_desen_sorma';
+let PT=null;
+function idb(mode,fn){
+  return new Promise((res,rej)=>{
+    const o=indexedDB.open('sk_desen',1);
+    o.onupgradeneeded=()=>o.result.createObjectStore('k');
+    o.onerror=()=>rej(o.error);
+    o.onsuccess=()=>{const db=o.result,t=db.transaction('k',mode),q=fn(t.objectStore('k'));t.oncomplete=()=>{db.close();res(q.result)};t.onerror=t.onabort=()=>{db.close();rej(t.error)}};
+  });
+}
+const ptLoad=async()=>{try{PT=await idb('readonly',o=>o.get('p'))||null}catch{PT=null}};
+const ptSave=async v=>{await idb('readwrite',o=>o.put(v,'p'));PT=v};
+const ptDrop=async()=>{PT=null;try{await idb('readwrite',o=>o.delete('p'))}catch{}};
+const ptOk=()=>!!PT&&PT.vs===getBlob()?.salt;
+async function ptKey(seq,dev,salt){return aes(await crypto.subtle.sign('HMAC',dev,await deriveRaw(seq,salt,ITER)))}
+async function ptSet(seq,raw){
+  const dev=await crypto.subtle.generateKey({name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await ptKey(seq,dev,salt),raw);
+  await ptSave({dev,salt,iv,data,vs:getBlob().salt,n:0});
+}
+// Sayaç denemeden ÖNCE yazılır; uygulamayı kapatmak denemeyi sıfırlamaz.
+async function ptOpen(seq){
+  await ptLoad();if(!ptOk())return {left:0};
+  const p={...PT,n:PT.n+1};await ptSave(p);
+  let raw;
+  try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:p.iv},await ptKey(seq,p.dev,p.salt),p.data)}
+  catch{if(p.n>=PMAX)await ptDrop();return {left:PMAX-p.n}}
+  await ptSave({...p,n:0});
+  return {raw};
+}
+function pad(el,done){
+  const P=[...Array(9)].map((_,i)=>[50+i%3*100,50+(i/3|0)*100]);
+  el.innerHTML='<svg class="pat" viewBox="0 0 300 300" role="img" aria-label="Desen alanı"><polyline/>'+P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11"/>`).join('')+'</svg>';
+  const g=$('svg',el),ln=$('polyline',g),C=[...g.querySelectorAll('circle')];
+  let q=[],on=false,tm=0;
+  const show=pt=>{ln.setAttribute('points',[...q.map(i=>P[i]),...(pt?[pt]:[])].map(a=>a.join()).join(' '));C.forEach((c,i)=>{const o=q.includes(i);c.classList.toggle('on',o);c.setAttribute('r',o?17:11)})};
+  const clear=()=>{clearTimeout(tm);q=[];g.classList.remove('no','busy');show()};
+  const add=i=>{if(q.includes(i))return;
+    if(q.length){const a=q[q.length-1],mx=(a%3+i%3)/2,my=((a/3|0)+(i/3|0))/2;if(Number.isInteger(mx)&&Number.isInteger(my))add(my*3+mx)}
+    if(!q.includes(i)){q.push(i);try{navigator.vibrate?.(12)}catch{}}};
+  const at=e=>{const b=g.getBoundingClientRect();return [(e.clientX-b.left)/b.width*300,(e.clientY-b.top)/b.height*300]};
+  const step=e=>{for(const ev of (e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])){const [x,y]=at(ev),i=P.findIndex(a=>Math.hypot(a[0]-x,a[1]-y)<36);if(i>=0)add(i)}show(at(e))};
+  g.onpointerdown=e=>{e.preventDefault();clear();on=true;g.setPointerCapture(e.pointerId);step(e)};
+  g.onpointermove=e=>{if(on)step(e)};
+  g.onpointerup=()=>{if(!on)return;on=false;show();if(q.length)done(q.join(''))};
+  g.onpointercancel=()=>{on=false;clear()};
+  return {clear,busy:()=>g.classList.add('busy'),bad:()=>{g.classList.remove('busy');g.classList.add('no');tm=setTimeout(clear,900)}};
+}
+function patternSetup(raw){
+  const m=modal(`<h2 id="ph">Desenini çiz</h2><p class="muted" id="pi">En az ${PMIN} noktayı parmağını kaldırmadan birleştir.</p><div id="pd"></div><div class="err" id="er" style="text-align:center"></div>
+    <button class="btn sec full" data-x>Vazgeç</button>`);
+  const t=(h,i,e='')=>{$('#ph',m).textContent=h;$('#pi',m).textContent=i;$('#er',m).textContent=e};
+  const first=e=>t('Desenini çiz',`En az ${PMIN} noktayı parmağını kaldırmadan birleştir.`,e);
+  let a='';
+  const p=pad($('#pd',m),async q=>{
+    if(!a){
+      if(q.length<PMIN){p.bad();return first('Çok kısa.')}
+      a=q;p.clear();return t('Aynı deseni tekrar çiz','Doğrulamak için bir kez daha.');
+    }
+    if(q!==a){a='';p.bad();return first('Desenler aynı değil. Baştan çiz.')}
+    p.busy();
+    try{await ptSet(q,raw);m.close();toast('Desen kuruldu')}catch{a='';p.bad();first('Desen kaydedilemedi.')}
+  });
+  $('[data-x]',m).onclick=()=>m.close();
+}
+function patternOffer(raw){
+  try{if(ptOk()||localStorage.getItem(PASK))return}catch{return}
+  const m=modal(`<h2>Desenle aç</h2><p>Her seferinde ana şifre yazmak yerine telefonun ekran kilidi gibi bir desen çiz.</p>
+    <p class="muted">${PMAX} yanlış denemede ana şifre istenir. Ana şifreni yine de unutma: yedekler yalnız onunla açılır.</p>
+    <button class="btn full" data-y>Desen kur</button><button class="btn sec full" data-n>İstemiyorum</button>`);
+  $('[data-y]',m).onclick=()=>{m.close();patternSetup(raw)};
+  $('[data-n]',m).onclick=()=>{m.close();try{localStorage.setItem(PASK,'1')}catch{}toast('Sonra Ayarlar\'dan kurabilirsin')};
+}
+function patternFromSettings(){
+  const m=modal(`<form id="pf2"><h2>Desenle aç</h2><label>Ana şifre</label>${pwInput('o')}<div class="err" id="er"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn sec grow" data-x>Vazgeç</button><button class="btn grow" id="go">Devam</button></div></form>`);
+  $('[data-x]',m).onclick=()=>m.close();
+  $('form',m).onsubmit=async e=>{
+    e.preventDefault();const b=$('#go',m),blob=getBlob();b.disabled=true;$('#er',m).textContent='';
+    try{const raw=await deriveRaw($('#o',m).value,fromB64(blob.salt),blob.iter);await openBlob(blob,await aes(raw));m.close();patternSetup(raw)}
+    catch{$('#er',m).textContent='Ana şifre yanlış.';b.disabled=false}
+  };
+  $('#o',m).focus();
+}
+function patternView(){
+  $('#app').innerHTML=`<div class="card pt" id="f"><h2 style="margin:0">Desenini çiz</h2><div class="err" id="er"></div><div id="pd"></div>
+    <button type="button" class="link" id="mp" style="width:100%;margin-top:14px">Ana şifreyle aç</button></div>`;
+  $('#mp').onclick=()=>lockView(true);
+  const p=pad($('#pd'),async q=>{
+    const er=$('#er'),blob=getBlob();if(q.length<PMIN){p.bad();er.textContent=`En az ${PMIN} nokta.`;return}
+    p.busy();er.textContent='';
+    try{
+      const r=await ptOpen(q);
+      if(r.raw){const key=await aes(r.raw);return enter(key,blob,await openBlob(blob,key))}
+      if(r.left<=0){lockView(true);$('#er').textContent=`Desen ${PMAX} kez yanlış girildi. Ana şifreni yaz.`;return}
+      p.bad();er.textContent=`Desen yanlış. ${r.left} hakkın kaldı.`;
+    }catch{lockView(true);$('#er').textContent='Desen kullanılamadı. Ana şifreni yaz.'}
+  });
+}
+function enter(key,blob,entries){
+  S.key=key;S.salt=fromB64(blob.salt);S.iter=blob.iter;S.entries=entries;fails=0;render();
+  if(dget().on){loadGis().catch(()=>{});if(dget().dirty)backupDrive()}
 }
 
 /* ---------- Google Drive yedeği ---------- */
@@ -294,7 +419,7 @@ function setTheme(t){
   try{localStorage.setItem(TH,t)}catch{}
   $('#themeBtn').textContent=t==='dark'?'☀️':'🌙';
   $('#themeBtn').title=t==='dark'?'Gündüz modu':'Gece modu';
-  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0c0c0e':'#f2f2f4';
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#1f2db5':'#2438e0';
 }
 async function share(){
   const d={title:'Şifre Kasası',text:'Şifre Kasası: şifrelerini telefonunda şifreli sakla.',url:location.href.split('#')[0]};
@@ -352,38 +477,37 @@ function setupView(){
     er.textContent='';const b=$('#go');b.disabled=true;b.textContent='Hazırlanıyor…';
     try{
       S.salt=crypto.getRandomValues(new Uint8Array(16));S.iter=ITER;S.entries=[];
-      S.key=await derive(p1.value,S.salt,S.iter);
+      const raw=await deriveRaw(p1.value,S.salt,S.iter);S.key=await aes(raw);
       await persist();
       try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
-      render();
+      render();patternOffer(raw);
     }catch{S.key=null;er.textContent='Kasa oluşturulamadı.';b.disabled=false;b.textContent='Kasayı oluştur'}
   };
 }
 
-function lockView(){
+function lockView(master){
+  if(!master&&ptOk())return patternView();
   $('#app').innerHTML=`<form class="card" id="f">
     <h2 style="margin:0">Kasa kilitli</h2>
     <label>Ana şifre</label>${pwInput('p1')}
     <button type="button" class="link" id="kb" style="padding-left:0"></button>
     <div class="err" id="er"></div>
-    <button class="btn full" id="go">Aç</button>
+    <button class="btn full" id="go">Aç</button>${ptOk()?'<button type="button" class="link" id="bp" style="width:100%;margin-top:8px">Desenle aç</button>':''}
     <button type="button" class="link" id="rest" style="width:100%;margin-top:8px">Yedekten geri yükle</button>
     <button type="button" class="link" id="drest" style="width:100%">Google Drive'dan geri yükle</button>
   </form>`;
   const kbSet=()=>{let n;try{n=localStorage.getItem('sk_kb')!=='abc'}catch{n=true}$('#p1').inputMode=n?'numeric':'text';$('#kb').textContent=n?'Harfli klavye':'Sayı klavyesi';$('#p1').focus()};
   $('#kb').onclick=()=>{let n;try{n=localStorage.getItem('sk_kb')!=='abc';localStorage.setItem('sk_kb',n?'abc':'num')}catch{}kbSet()};
-  kbSet();
+  kbSet();if($('#bp'))$('#bp').onclick=()=>lockView();
   $('#rest').onclick=()=>$('#imp').click();$('#drest').onclick=restoreDrive;
   $('#f').onsubmit=async e=>{
     e.preventDefault();const b=$('#go'),er=$('#er'),blob=getBlob();
     if(!blob)return render();
     b.disabled=true;b.textContent='Açılıyor…';er.textContent='';
     try{
-      const salt=fromB64(blob.salt);
-      const key=await derive($('#p1').value,salt,blob.iter);
-      const entries=await openBlob(blob,key);
-      S.key=key;S.salt=salt;S.iter=blob.iter;S.entries=entries;fails=0;render();
-      if(dget().on){loadGis().catch(()=>{});if(dget().dirty)backupDrive()}
+      const raw=await deriveRaw($('#p1').value,fromB64(blob.salt),blob.iter),key=await aes(raw);
+      enter(key,blob,await openBlob(blob,key));
+      if(ptOk())ptSave({...PT,n:0}).catch(()=>{});else patternOffer(raw);
     }catch{
       fails++;await sleep(Math.min(fails,5)*800);
       er.textContent='Ana şifre yanlış.';b.disabled=false;b.textContent='Aç';$('#p1').select();
@@ -393,7 +517,7 @@ function lockView(){
 }
 
 function listView(q=''){
-  $('#app').innerHTML=`<h2 class="title">Cüzdanım</h2><input type="search" id="q" placeholder="Kart ara" value="${esc(q)}" autocomplete="off"><select id="pf" hidden></select><div id="cs" hidden></div><div id="lst"></div><button class="fab" id="add" aria-label="Şifre ekle">＋</button>`;
+  $('#app').innerHTML=`<div class="hero"><h2 class="title">Cüzdanım</h2><input type="search" id="q" placeholder="Kart ara" value="${esc(q)}" autocomplete="off"><select id="pf" hidden></select></div><div id="cs" hidden></div><div id="lst"></div><button class="fab" id="add" aria-label="Şifre ekle">＋</button>`;
   const draw=()=>{
     const t=$('#q').value.trim().toLocaleLowerCase('tr');
     const P=tcList();if(perF&&!P.some(i=>i.id===perF))perF='';
@@ -403,9 +527,9 @@ function listView(q=''){
     const base=realList().filter(e=>(!pno||e.user===pno)&&(!t||(e.title+' '+e.user+' '+e.url).toLocaleLowerCase('tr').includes(t)));
     $('#cs').hidden=!realList().length;
     if(catF&&!base.some(e=>catOf(e)===catF))catF='';
-    $('#cs').innerHTML=[['','Tümü',base.length],...CATS.map(c=>[c,c,base.filter(e=>catOf(e)===c).length]).filter(x=>x[2])].map(([v,n,k])=>`<button class="chip${v===catF?' on':''}" data-f="${esc(v)}">${esc(n)} ${k}</button>`).join('');
+    $('#cs').innerHTML=[['','Tümü',base.length],...CATS.map(c=>[c,c,base.filter(e=>catOf(e)===c).length]).filter(x=>x[2])].map(([v,n,k])=>`<button class="chip${v===catF?' on':''}" data-f="${esc(v)}"${v?` data-cat="${esc(v)}"`:''}>${esc(n)} ${k}</button>`).join('');
     const L=base.filter(e=>!catF||catOf(e)===catF).sort((a,b)=>a.title.localeCompare(b.title,'tr'));
-    $('#lst').innerHTML=L.length?L.map(e=>`<div class="item" data-id="${esc(e.id)}" data-cat="${esc(catOf(e))}"><div class="top"><b>${esc(e.title)}</b><button class="ib" data-cp="${esc(e.id)}" aria-label="Şifreyi kopyala">📋</button></div><span class="u">${esc(e.user||'—')}</span><div class="dots"><em>•••• •••• ••</em><span>${esc(catOf(e))}</span></div></div>`).join('')
+    $('#lst').innerHTML=L.length?L.map(e=>`<div class="item" data-id="${esc(e.id)}" ${tint(e)}><div class="top"><span class="av">${esc((e.title[0]||'?').toLocaleUpperCase('tr'))}</span><b>${esc(e.title)}</b><button class="ib" data-cp="${esc(e.id)}" aria-label="Şifreyi kopyala">📋</button></div><span class="u">${esc(e.user||'—')}</span><div class="dots"><em>•••• •••• ••</em><span>${esc(catOf(e))}</span></div></div>`).join('')
       :`<div class="empty">${realList().length?'Sonuç yok.':'Henüz şifre yok.<br>Alttaki ＋ ile ilk kartını ekle.'}</div>`;
   };
   draw();
@@ -424,7 +548,7 @@ const pwHtml=p=>[...p].map(c=>/\d/.test(c)?`<span class="n">${c}</span>`:/[\p{L}
 function detail(id){
   const e=S.entries.find(i=>i.id===id);if(!e)return;
   const row=(k,v,key,secret)=>v?`<div class="f"><div class="v"><div class="k">${k}</div><div class="${secret?'pw':''}" data-val="${key}">${secret?'••••••••••':esc(v)}</div></div>${secret?`<button class="ib" data-show="${key}" aria-label="Göster">👁️</button>`:''}<button class="ib" data-c="${key}" aria-label="Kopyala">📋</button></div>`:'';
-  const m=modal(`<div class="head" data-cat="${esc(catOf(e))}"><div class="av">${esc((e.title[0]||'?').toLocaleUpperCase('tr'))}</div><h2>${esc(e.title)}</h2></div>
+  const m=modal(`<div class="head" ${tint(e)}><div class="av">${esc((e.title[0]||'?').toLocaleUpperCase('tr'))}</div><h2>${esc(e.title)}</h2></div>
     ${row('Kategori',catOf(e),'cat')}${row('Kullanıcı adı',e.user,'user')}${row('Şifre',e.pass,'pass',true)}${row('Adres',e.url,'url')}${row('Not',e.note,'note')}
     ${(e.hist&&e.hist.length)?`<div class="k" style="margin-top:12px;font-size:12px;color:var(--mut);font-weight:600">ESKİ ŞİFRELER</div>`+[...e.hist].reverse().map((h,i)=>`<div class="f"><div class="v"><div class="k">${esc(fmtD(h.from))} – ${esc(fmtD(h.to))}</div><div class="pw" data-h="${i}">••••••••••</div></div><button class="ib" data-hs="${i}" aria-label="Göster">👁️</button><button class="ib" data-hc="${i}" aria-label="Kopyala">📋</button></div>`).join(''):''}
     <div class="row" style="margin-top:14px"><button class="btn sec grow" data-x>Kapat</button><button class="btn sec grow" data-ed>Düzenle</button><button class="btn bad grow" data-del>Sil</button></div>`);
@@ -526,6 +650,8 @@ function settings(){
     <button class="btn sec full" data-a="dr">Drive'dan geri yükle</button>
     <button class="btn sec full" data-a="dx">Drive yedeğini kapat</button>`:'<button class="btn sec full" data-a="dc">Google Drive\'a bağlan</button>'}
     <button class="btn sec full" data-a="tc">TC kimlik kayıtları</button>
+    <button class="btn sec full" data-a="pt">${ptOk()?'Deseni değiştir':'Desenle açmayı kur'}</button>
+    ${ptOk()?'<button class="btn sec full" data-a="px">Desenle açmayı kapat</button>':''}
     <button class="btn sec full" data-a="mp">Ana şifreyi değiştir</button>
     <button class="btn sec full" data-a="x">Kapat</button>`);
   m.onclick=ev=>{
@@ -533,6 +659,8 @@ function settings(){
     if(a==='x')m.close();
     if(a==='bk'){const b=getBlob();if(!b)return;const d=new Date().toISOString().slice(0,10);download(`sifre-kasasi-yedek-${d}.json`,JSON.stringify(b));toast('Yedek indirildi. Ana şifre olmadan açılamaz.')}
     if(a==='rs'){m.close();$('#imp').click()}
+    if(a==='pt'){m.close();patternFromSettings()}
+    if(a==='px'){m.close();try{localStorage.setItem(PASK,'1')}catch{}ptDrop().then(()=>toast('Desen kapatıldı'))}
     if(a==='mp'){m.close();changeMaster()}
     if(a==='tc'){m.close();tcSettings()}
     if(a==='dc'){m.close();connectDrive()}
@@ -587,8 +715,8 @@ function changeMaster(){
       const blob=getBlob();const k=await derive(o,fromB64(blob.salt),blob.iter);await openBlob(blob,k);
     }catch{er.textContent='Mevcut ana şifre yanlış.';b.disabled=false;return}
     try{
-      S.salt=crypto.getRandomValues(new Uint8Array(16));S.iter=ITER;S.key=await derive(n1,S.salt,S.iter);
-      await persist();m.close();toast('Ana şifre değişti. Eski yedekler eski şifreyle açılır.');
+      S.salt=crypto.getRandomValues(new Uint8Array(16));S.iter=ITER;const raw=await deriveRaw(n1,S.salt,S.iter);S.key=await aes(raw);
+      const had=ptOk();await persist();m.close();if(had){await ptDrop();patternOffer(raw)}toast('Ana şifre değişti. Eski yedekler eski şifreyle açılır.');
     }catch{Object.assign(S,prev);er.textContent='Değiştirilemedi.';b.disabled=false}
   };
 }
@@ -624,7 +752,7 @@ $('#genBtn').onclick=generator;
 $('#homeBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 let th;try{th=localStorage.getItem(TH)}catch{}
 setTheme(th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-render();
+ptLoad().then(render);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
